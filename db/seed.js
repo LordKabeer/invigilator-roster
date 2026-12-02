@@ -16,6 +16,11 @@ addUser.run('Exam Officer', 'admin@demo.com',
   bcrypt.hashSync(process.env.DEMO_ADMIN_PASSWORD, 10), 'admin', deptId);
 addUser.run('Demo Invigilator', 'invigilator@demo.com',
   bcrypt.hashSync(process.env.DEMO_INVIGILATOR_PASSWORD, 10), 'invigilator', deptId);
+const invHash = bcrypt.hashSync(process.env.DEMO_INVIGILATOR_PASSWORD, 10);
+[['Aisha Bello', 'inv1@demo.com'],
+ ['Musa Ibrahim', 'inv2@demo.com'],
+ ['Hauwa Sani', 'inv3@demo.com']
+].forEach(([n, e]) => addUser.run(n, e, invHash, 'invigilator', deptId));
 
 const addVenue = db.prepare('INSERT OR IGNORE INTO venues (name, capacity, location) VALUES (?, ?, ?)');
 addVenue.run('Main Hall', 300, 'Main Campus');
