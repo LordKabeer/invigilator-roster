@@ -12,6 +12,10 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/venues', require('./routes/venues'));
 app.use('/api/exams', require('./routes/exams'));
+app.use('/api/exams', require('./routes/assign'));
+app.use('/api/assignments', require('./routes/assignments'));
+app.use('/api/availability', require('./routes/availability'));
+app.use('/api/reports', require('./routes/reports'));
 
 const PORT = process.env.PORT || 3000;
 if (require.main === module) {
