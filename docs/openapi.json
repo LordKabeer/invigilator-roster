@@ -7,23 +7,49 @@
   "security": [{ "bearer": [] }],
   "paths": {
     "/api/auth/login": { "post": { "summary": "Sign in", "security": [],
-      "requestBody": { "content": { "application/json": { "schema": { "type": "object",
-        "properties": { "email": { "type": "string" }, "password": { "type": "string" } } } } } },
-      "responses": { "200": { "description": "Token, role and name" }, "401": { "description": "Wrong email or password" } } } },
+      "requestBody": { "required": true, "content": { "application/json": {
+        "schema": { "type": "object", "required": ["email", "password"],
+          "properties": { "email": { "type": "string", "example": "admin@demo.com" },
+                          "password": { "type": "string", "example": "Admin@2026" } } } } } },
+      "responses": { "200": { "description": "Token, role and name" }, "400": { "description": "Invalid input" }, "401": { "description": "Wrong email or password" } } } },
     "/api/venues": {
-      "get": { "summary": "List venues", "responses": { "200": { "description": "OK" } } },
-      "post": { "summary": "Create venue (admin)", "responses": { "201": { "description": "Created" }, "403": { "description": "Not admin" }, "409": { "description": "Duplicate" } } } },
+      "get": { "summary": "List venues", "responses": { "200": { "description": "OK" }, "401": { "description": "Not signed in" } } },
+      "post": { "summary": "Create venue (admin)",
+        "requestBody": { "required": true, "content": { "application/json": {
+          "schema": { "type": "object", "required": ["name", "capacity"],
+            "properties": { "name": { "type": "string", "example": "Swagger Hall" },
+                            "capacity": { "type": "integer", "example": 80 },
+                            "location": { "type": "string", "example": "Block B" } } } } } },
+        "responses": { "201": { "description": "Created" }, "400": { "description": "Invalid input" }, "403": { "description": "Not admin" }, "409": { "description": "Duplicate" } } } },
     "/api/exams": {
       "get": { "summary": "List exams", "responses": { "200": { "description": "OK" } } },
-      "post": { "summary": "Create exam (admin), checks capacity and venue clash", "responses": { "201": { "description": "Created" }, "409": { "description": "Too small or venue clash" } } } },
+      "post": { "summary": "Create exam (admin), checks capacity and venue clash",
+        "requestBody": { "required": true, "content": { "application/json": {
+          "schema": { "type": "object",
+            "required": ["course_code", "exam_date", "start_time", "end_time", "student_count", "venue_id"],
+            "properties": { "course_code": { "type": "string", "example": "CSC4306" },
+                            "exam_date": { "type": "string", "example": "2026-12-15" },
+                            "start_time": { "type": "string", "example": "09:00" },
+                            "end_time": { "type": "string", "example": "11:00" },
+                            "student_count": { "type": "integer", "example": 100 },
+                            "venue_id": { "type": "integer", "example": 1 } } } } } },
+        "responses": { "201": { "description": "Created" }, "400": { "description": "Invalid input" }, "409": { "description": "Too small or venue clash" } } } },
     "/api/exams/{id}/auto-assign": { "post": { "summary": "Auto-assign invigilators, fewest duties first (admin)",
       "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
-      "responses": { "201": { "description": "Assigned" }, "409": { "description": "No invigilators available" } } } },
-    "/api/assignments/mine": { "get": { "summary": "My duties (invigilator)", "responses": { "200": { "description": "OK" } } } },
+      "responses": { "201": { "description": "Assigned" }, "403": { "description": "Not admin" }, "409": { "description": "No invigilators available" } } } },
+    "/api/assignments/mine": { "get": { "summary": "My duties (invigilator)", "responses": { "200": { "description": "OK" }, "403": { "description": "Not an invigilator" } } } },
     "/api/assignments/{id}": { "patch": { "summary": "Confirm or decline my duty",
       "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
-      "responses": { "200": { "description": "Updated" }, "404": { "description": "Not your duty" } } } },
-    "/api/availability": { "post": { "summary": "Mark a date as unavailable (invigilator)", "responses": { "201": { "description": "Created" } } } },
-    "/api/reports/workload": { "get": { "summary": "Duties per invigilator (admin)", "responses": { "200": { "description": "OK" } } } }
+      "requestBody": { "required": true, "content": { "application/json": {
+        "schema": { "type": "object", "required": ["status"],
+          "properties": { "status": { "type": "string", "enum": ["confirmed", "declined"] } } } } } },
+      "responses": { "200": { "description": "Updated" }, "400": { "description": "Invalid status" }, "404": { "description": "Not your duty" } } } },
+    "/api/availability": { "post": { "summary": "Mark a date as unavailable (invigilator)",
+      "requestBody": { "required": true, "content": { "application/json": {
+        "schema": { "type": "object", "required": ["unavailable_date"],
+          "properties": { "unavailable_date": { "type": "string", "example": "2026-12-22" },
+                          "reason": { "type": "string", "example": "Travel" } } } } } },
+      "responses": { "201": { "description": "Created" }, "400": { "description": "Invalid input" } } } },
+    "/api/reports/workload": { "get": { "summary": "Duties per invigilator (admin)", "responses": { "200": { "description": "OK" }, "403": { "description": "Not admin" } } } }
   }
 }
