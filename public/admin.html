@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Invigilator Roster</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <strong>Exam Officer Dashboard</strong>
+    <span><span id="who"></span> <button id="logout" class="link">Log out</button></span>
+  </header>
+  <main>
+    <section class="card">
+      <h3>Add exam</h3>
+      <form id="examForm">
+        <div class="row">
+          <div><label for="course_code">Course code</label>
+            <input id="course_code" required maxlength="20"></div>
+          <div><label for="exam_date">Date</label>
+            <input id="exam_date" type="date" required></div>
+        </div>
+        <div class="row">
+          <div><label for="start_time">Start</label>
+            <input id="start_time" type="time" required></div>
+          <div><label for="end_time">End</label>
+            <input id="end_time" type="time" required></div>
+        </div>
+        <div class="row">
+          <div><label for="student_count">Students</label>
+            <input id="student_count" type="number" min="1" required></div>
+          <div><label for="venue_id">Venue</label>
+            <select id="venue_id" required></select></div>
+        </div>
+        <button type="submit" style="margin-top:16px">Save exam</button>
+        <div id="examMsg" class="msg" role="alert"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Exams</h3>
+      <div id="assignMsg" class="msg" role="alert"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Course</th><th>Date</th><th>Time</th><th>Students</th><th>Venue</th><th>Action</th></tr></thead>
+          <tbody id="examRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Invigilator workload</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Duties</th></tr></thead>
+          <tbody id="workloadRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Add venue</h3>
+      <form id="venueForm">
+        <div class="row">
+          <div><label for="v_name">Name</label><input id="v_name" required maxlength="100"></div>
+          <div><label for="v_capacity">Capacity</label><input id="v_capacity" type="number" min="1" required></div>
+          <div><label for="v_location">Location</label><input id="v_location" maxlength="200"></div>
+        </div>
+        <button type="submit" style="margin-top:16px">Save venue</button>
+        <div id="venueMsg" class="msg" role="alert"></div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Capacity</th><th>Location</th></tr></thead>
+          <tbody id="venueRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
