@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Invigilator Roster</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="login-box">
+    <div class="card">
+      <h2>Invigilator Roster</h2>
+      <p>Northwest University Kano</p>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" required minlength="6" autocomplete="current-password">
+        <button type="submit" style="margin-top:16px">Sign in</button>
+        <div id="msg" class="msg" role="alert"></div>
+      </form>
+    </div>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
