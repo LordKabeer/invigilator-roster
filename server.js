@@ -10,6 +10,8 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+const swaggerUi = require('swagger-ui-express');
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(require('./docs/openapi.json')));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/venues', require('./routes/venues'));
 app.use('/api/exams', require('./routes/exams'));

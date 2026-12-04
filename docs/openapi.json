@@ -1,0 +1,29 @@
+{
+  "openapi": "3.0.0",
+  "info": { "title": "Invigilator Roster API", "version": "1.0.0" },
+  "components": {
+    "securitySchemes": { "bearer": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" } }
+  },
+  "security": [{ "bearer": [] }],
+  "paths": {
+    "/api/auth/login": { "post": { "summary": "Sign in", "security": [],
+      "requestBody": { "content": { "application/json": { "schema": { "type": "object",
+        "properties": { "email": { "type": "string" }, "password": { "type": "string" } } } } } },
+      "responses": { "200": { "description": "Token, role and name" }, "401": { "description": "Wrong email or password" } } } },
+    "/api/venues": {
+      "get": { "summary": "List venues", "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create venue (admin)", "responses": { "201": { "description": "Created" }, "403": { "description": "Not admin" }, "409": { "description": "Duplicate" } } } },
+    "/api/exams": {
+      "get": { "summary": "List exams", "responses": { "200": { "description": "OK" } } },
+      "post": { "summary": "Create exam (admin), checks capacity and venue clash", "responses": { "201": { "description": "Created" }, "409": { "description": "Too small or venue clash" } } } },
+    "/api/exams/{id}/auto-assign": { "post": { "summary": "Auto-assign invigilators, fewest duties first (admin)",
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+      "responses": { "201": { "description": "Assigned" }, "409": { "description": "No invigilators available" } } } },
+    "/api/assignments/mine": { "get": { "summary": "My duties (invigilator)", "responses": { "200": { "description": "OK" } } } },
+    "/api/assignments/{id}": { "patch": { "summary": "Confirm or decline my duty",
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+      "responses": { "200": { "description": "Updated" }, "404": { "description": "Not your duty" } } } },
+    "/api/availability": { "post": { "summary": "Mark a date as unavailable (invigilator)", "responses": { "201": { "description": "Created" } } } },
+    "/api/reports/workload": { "get": { "summary": "Duties per invigilator (admin)", "responses": { "200": { "description": "OK" } } } }
+  }
+}
